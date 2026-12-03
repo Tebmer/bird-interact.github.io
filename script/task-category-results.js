@@ -1209,6 +1209,206 @@ window.taskCategoryResults = {
         "Phase2-FU": 20.975609756097562,
         "Phase2-debug": 23.170731707317074
       }
+    },
+    {
+      "model": "AtScale Semantic Layer",
+      "systemModel": "Gemini-3.1-Pro",
+      "dataset": "full",
+      "category": "query",
+      "testMode": "stress",
+      "interactionMode": "a-interact",
+      "simulator": "Claude-Haiku-4-5",
+      "institute": "atscale",
+      "date": "2026-11-12",
+      "verified": false,
+      "semanticLayer": true,
+      "budget": "N/A",
+      "taskCount": 410,
+      "scores": {
+        "a-Phase1": 55.609756097560975,
+        "a-Phase2": 32.926829268292686,
+        "Reward*": 48.80487804878049
+      }
+    },
+    {
+      "model": "AtScale Semantic Layer",
+      "systemModel": "Claude-Sonnet-5",
+      "dataset": "full",
+      "category": "query",
+      "testMode": "stress",
+      "interactionMode": "a-interact",
+      "simulator": "Claude-Haiku-4-5",
+      "institute": "atscale",
+      "date": "2026-11-14",
+      "verified": false,
+      "semanticLayer": true,
+      "budget": "N/A",
+      "taskCount": 410,
+      "scores": {
+        "a-Phase1": 50.24390243902439,
+        "a-Phase2": 33.65853658536585,
+        "Reward*": 45.26829268292683
+      }
+    },
+    {
+      "model": "AtScale Semantic Layer",
+      "systemModel": "Claude-Opus-4.6",
+      "dataset": "full",
+      "category": "query",
+      "testMode": "stress",
+      "interactionMode": "a-interact",
+      "simulator": "Claude-Haiku-4-5",
+      "institute": "atscale",
+      "date": "2026-11-12",
+      "verified": false,
+      "semanticLayer": true,
+      "budget": "N/A",
+      "taskCount": 410,
+      "scores": {
+        "a-Phase1": 49.75609756097561,
+        "a-Phase2": 32.4390243902439,
+        "Reward*": 44.56097560975609
+      }
+    },
+    {
+      "model": "AtScale Semantic Layer",
+      "systemModel": "GPT-5",
+      "dataset": "full",
+      "category": "query",
+      "testMode": "stress",
+      "interactionMode": "a-interact",
+      "simulator": "GPT-4o",
+      "institute": "atscale",
+      "date": "2026-11-12",
+      "verified": false,
+      "semanticLayer": true,
+      "budget": "N/A",
+      "taskCount": 410,
+      "scores": {
+        "a-Phase1": 45.12195121951219,
+        "a-Phase2": 27.073170731707318,
+        "Reward*": 39.707317073170735
+      }
+    },
+    {
+      "model": "AtScale Semantic Layer",
+      "systemModel": "Kimi-2.5",
+      "dataset": "full",
+      "category": "query",
+      "testMode": "stress",
+      "interactionMode": "a-interact",
+      "simulator": "Claude-Haiku-4-5",
+      "institute": "atscale",
+      "date": "2026-11-12",
+      "verified": false,
+      "semanticLayer": true,
+      "budget": "N/A",
+      "taskCount": 410,
+      "scores": {
+        "a-Phase1": 43.170731707317074,
+        "a-Phase2": 23.65853658536585,
+        "Reward*": 37.3170731707317
+      }
+    },
+    {
+      "model": "AtScale Semantic Layer",
+      "systemModel": "Gemini-3.1-Pro",
+      "dataset": "full",
+      "category": "management",
+      "testMode": "stress",
+      "interactionMode": "a-interact",
+      "simulator": "Claude-Haiku-4-5",
+      "institute": "atscale",
+      "date": "2026-11-12",
+      "verified": false,
+      "semanticLayer": true,
+      "budget": "N/A",
+      "taskCount": 190,
+      "scores": {
+        "a-Phase1": 49.473684210526315,
+        "a-Phase2": 20.0,
+        "Reward*": 40.63157894736842
+      }
+    },
+    {
+      "model": "AtScale Semantic Layer",
+      "systemModel": "Claude-Sonnet-5",
+      "dataset": "full",
+      "category": "management",
+      "testMode": "stress",
+      "interactionMode": "a-interact",
+      "simulator": "Claude-Haiku-4-5",
+      "institute": "atscale",
+      "date": "2026-11-14",
+      "verified": false,
+      "semanticLayer": true,
+      "budget": "N/A",
+      "taskCount": 190,
+      "scores": {
+        "a-Phase1": 45.26315789473684,
+        "a-Phase2": 22.63157894736842,
+        "Reward*": 38.47368421052631
+      }
+    },
+    {
+      "model": "AtScale Semantic Layer",
+      "systemModel": "Claude-Opus-4.6",
+      "dataset": "full",
+      "category": "management",
+      "testMode": "stress",
+      "interactionMode": "a-interact",
+      "simulator": "Claude-Haiku-4-5",
+      "institute": "atscale",
+      "date": "2026-11-12",
+      "verified": false,
+      "semanticLayer": true,
+      "budget": "N/A",
+      "taskCount": 190,
+      "scores": {
+        "a-Phase1": 41.05263157894736,
+        "a-Phase2": 21.052631578947366,
+        "Reward*": 35.05263157894736
+      }
+    },
+    {
+      "model": "AtScale Semantic Layer",
+      "systemModel": "GPT-5",
+      "dataset": "full",
+      "category": "management",
+      "testMode": "stress",
+      "interactionMode": "a-interact",
+      "simulator": "GPT-4o",
+      "institute": "atscale",
+      "date": "2026-11-12",
+      "verified": false,
+      "semanticLayer": true,
+      "budget": "N/A",
+      "taskCount": 190,
+      "scores": {
+        "a-Phase1": 42.10526315789473,
+        "a-Phase2": 22.105263157894736,
+        "Reward*": 36.10526315789473
+      }
+    },
+    {
+      "model": "AtScale Semantic Layer",
+      "systemModel": "Kimi-2.5",
+      "dataset": "full",
+      "category": "management",
+      "testMode": "stress",
+      "interactionMode": "a-interact",
+      "simulator": "Claude-Haiku-4-5",
+      "institute": "atscale",
+      "date": "2026-11-12",
+      "verified": false,
+      "semanticLayer": true,
+      "budget": "N/A",
+      "taskCount": 190,
+      "scores": {
+        "a-Phase1": 40.0,
+        "a-Phase2": 16.842105263157894,
+        "Reward*": 33.05263157894736
+      }
     }
   ],
   "paperBaselines": [
