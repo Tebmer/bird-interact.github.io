@@ -463,6 +463,31 @@
       .submission-link:hover {
         color: #155e95;
       }
+
+      .institute-link {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        text-decoration: none;
+        color: #495057;
+      }
+
+      .institute-link:hover {
+        text-decoration: none;
+        color: #155e95;
+      }
+
+      .institute-link:hover .institute-caption {
+        text-decoration: underline;
+      }
+
+      .institute-caption {
+        font-size: 0.7em;
+        font-weight: 600;
+        line-height: 1.15;
+        text-align: center;
+      }
       
       .date-cell {
         font-size: 0.75em;
@@ -894,6 +919,20 @@
       }
 
       /* Verified Filter Toggle Styles */
+      .verified-filter-group {
+        display: grid;
+        justify-items: end;
+        gap: 2px;
+      }
+
+      #verified-filter-help {
+        color: #59636b;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.25;
+        text-align: right;
+      }
+
       .verified-filter-container {
         display: flex;
         align-items: center;
@@ -903,6 +942,9 @@
       }
 
       .verified-filter-container label {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
         cursor: pointer;
         font-size: 0.85rem;
         color: #495057;
@@ -961,6 +1003,118 @@
       .verified-filter-container.checked label {
         color: #28a745;
         font-weight: 600;
+      }
+
+      /* DB Setup switcher (Raw DB | + Pre-built Semantic Layer) & Semantic Layer tag */
+      .model-scope-bar {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 8px 10px;
+        padding: 4px 2px 10px;
+      }
+
+      .model-scope-label {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #495057;
+      }
+
+      .model-scope-hint {
+        font-size: 12px;
+        color: #6c757d;
+        line-height: 1.35;
+      }
+
+      .sl-segmented {
+        display: inline-flex;
+        padding: 2px;
+        border-radius: 999px;
+        background: #e9ecef;
+        border: 1px solid #d5dbe2;
+        gap: 2px;
+      }
+
+      .sl-seg-btn {
+        border: 0;
+        background: transparent;
+        color: #495057;
+        font-family: 'Lato', sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 999px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .sl-seg-btn[aria-pressed="true"] {
+        background: #155E95;
+        color: #fff;
+      }
+
+      .model-tags {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+        margin-top: 2px;
+      }
+
+      .model-tags .interaction-tag {
+        display: inline-block;
+        margin: 0;
+      }
+
+      .interaction-tag.semantic-layer {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        color: #574964;
+        background: #f1edf5;
+        cursor: help;
+      }
+
+      .semantic-info-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        border: 1px solid currentColor;
+        font-size: 8px;
+        font-weight: 700;
+        font-style: normal;
+        line-height: 1;
+        opacity: 0.75;
+      }
+
+      .interaction-tag.semantic-layer[data-tooltip]:hover::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        left: 50%;
+        top: calc(100% + 6px);
+        transform: translateX(-50%);
+        width: max-content;
+        max-width: 240px;
+        white-space: normal;
+        text-align: left;
+        padding: 6px 9px;
+        border: 0;
+        border-radius: 6px;
+        background: #343a40;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 1.35;
+        font-variant-caps: normal;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        z-index: 20;
+        pointer-events: none;
       }
     </style>
   </head>
@@ -1441,10 +1595,13 @@
             <div class="card-header mode-title" id="leaderboard-title">
               <span></span>
               <span id="leaderboard-title-text">BIRD-INTERACT Leaderboard - Free Mode 🕹️</span>
-              <div class="verified-filter-container">
-                <label for="verified-filter">Verified</label>
-                <input type="checkbox" id="verified-filter" />
-                <span class="toggle-switch" onclick="document.getElementById('verified-filter').click()"></span>
+              <div class="verified-filter-group">
+                <div class="verified-filter-container">
+                  <label for="verified-filter"><img src="./logo/bedge.png" height="18" alt="" />Verified</label>
+                  <input type="checkbox" id="verified-filter" aria-describedby="verified-filter-help" />
+                  <span class="toggle-switch" onclick="document.getElementById('verified-filter').click()"></span>
+                </div>
+                <small id="verified-filter-help">Reproduced by the BIRD team.</small>
               </div>
             </div>
             
@@ -1538,6 +1695,14 @@
               </div>
 
             <div class="table-wrapper">
+              <div class="model-scope-bar" id="db-setup-control">
+                <span class="model-scope-label">DB Setup:</span>
+                <div class="sl-segmented" role="group" aria-label="Database setup">
+                  <button type="button" class="sl-seg-btn" data-sl-mode="standard" aria-pressed="true">Raw DB</button>
+                  <button type="button" class="sl-seg-btn" data-sl-mode="all" aria-pressed="false">+ Pre-built Semantic Layer</button>
+                </div>
+                <span class="model-scope-hint" id="db-setup-hint">Showing standard agents over raw databases (no pre-built semantic layer).</span>
+              </div>
               <div class="category-table-scroll">
               <table id="leaderboard-table" class="table">
                 <thead class="thead-light">
@@ -1607,8 +1772,8 @@
       <script src="./js/clean-blog.min.js"></script>
       
       <!-- Updated Leaderboard Logic Script -->
-      <script src="./script/task-category-results.js"></script>
-      <script src="./script/leaderboard-categories.js"></script>
+      <script src="./script/task-category-results.js?v=20261203"></script>
+      <script src="./script/leaderboard-categories.js?v=20261203"></script>
       <script>
         // Complete dataset structure with all combinations
         const freeLeaderboardData = {
@@ -2167,6 +2332,7 @@
 
           'full-gpt-4o-a-interact': {
             'Reward*': [
+              { rank: 0, model: "AtScale Semantic Layer", systemModel: "GPT-5", simulator: "GPT-4o", budget: "17.86", passRate: "38.57", institute: "atscale", date: "2026-11-12", verified: false, semanticLayer: true },
               { rank: 1, model: "MERIT + GPT-5.4", simulator: "GPT-4o", budget: "17.86", passRate: "33.45", institute: "snowflake_logo", date: "2026-05-22", verified: false },
               { rank: 2, model: "GPT-5", simulator: "GPT-4o", budget: "17.86", passRate: "25.52", institute: "openai", date: "2025-08-22" },
               { rank: 3, model: "Claude-Sonnet-4", simulator: "GPT-4o", budget: "17.86", passRate: "23.28", institute: "anthropic", date: "2025-08-22" },
@@ -2180,6 +2346,7 @@
               { rank: 11, model: "Qwen-3-Coder-480B", simulator: "GPT-4o", budget: "17.86", passRate: "10.58", institute: "qwen", date: "2025-08-22" }
             ],
             'a-Phase1': [
+              { rank: 0, model: "AtScale Semantic Layer", systemModel: "GPT-5", simulator: "GPT-4o", budget: "17.86", passRate: "44.17", institute: "atscale", date: "2026-11-12", verified: false, semanticLayer: true },
               { rank: 1, model: "MERIT + GPT-5.4", simulator: "GPT-4o", budget: "17.86", passRate: "38.00", institute: "snowflake_logo", date: "2026-05-22", verified: false },
               { rank: 2, model: "GPT-5", simulator: "GPT-4o", budget: "17.86", passRate: "29.17", institute: "openai", date: "2025-08-22" },
               { rank: 3, model: "Claude-Sonnet-4", simulator: "GPT-4o", budget: "17.86", passRate: "27.83", institute: "anthropic", date: "2025-08-22" },
@@ -2193,6 +2360,7 @@
               { rank: 11, model: "Qwen-3-Coder-480B", simulator: "GPT-4o", budget: "17.86", passRate: "13.33", institute: "qwen", date: "2025-08-22" }
             ],
             'a-Phase2': [
+              { rank: 0, model: "AtScale Semantic Layer", systemModel: "GPT-5", simulator: "GPT-4o", budget: "17.86", passRate: "25.50", institute: "atscale", date: "2026-11-12", verified: false, semanticLayer: true },
               { rank: 1, model: "MERIT + GPT-5.4", simulator: "GPT-4o", budget: "17.86", passRate: "22.67", institute: "snowflake_logo", date: "2026-05-22", verified: false },
               { rank: 2, model: "GPT-5", simulator: "GPT-4o", budget: "17.86", passRate: "17.00", institute: "openai", date: "2025-08-22" },
               { rank: 3, model: "Claude-Sonnet-4", simulator: "GPT-4o", budget: "17.86", passRate: "12.67", institute: "anthropic", date: "2025-08-22" },
@@ -2335,6 +2503,10 @@
 
           'full-Claude-Haiku-4-5-a-interact': {
             'Reward*': [
+              { rank: 0, model: "AtScale Semantic Layer", systemModel: "Gemini-3.1-Pro", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "46.22", institute: "atscale", date: "2026-11-12", verified: false, semanticLayer: true },
+              { rank: 0, model: "AtScale Semantic Layer", systemModel: "Claude-Sonnet-5", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "43.12", institute: "atscale", date: "2026-11-14", verified: false, semanticLayer: true },
+              { rank: 0, model: "AtScale Semantic Layer", systemModel: "Claude-Opus-4.6", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "41.55", institute: "atscale", date: "2026-11-12", verified: false, semanticLayer: true },
+              { rank: 0, model: "AtScale Semantic Layer", systemModel: "Kimi-2.5", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "35.97", institute: "atscale", date: "2026-11-12", verified: false, semanticLayer: true },
               { rank: 1, model: "MERIT + Claude-Opus-4.6", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "29.23", institute: "snowflake_logo", date: "2026-05-22", verified: false },
               { rank: 2, model: "Claude-Opus-4.6", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "28.35", institute: "anthropic", date: "2026-02-17" },
               { rank: 3, model: "Quick-BlendedIntelligence", simulator: "Claude-Haiku-4-5", budget: "18.02", passRate: "28.22", institute: "aws_quickscience", date: "2026-09-15", verified: false },
@@ -2349,6 +2521,10 @@
               { rank: 11, model: "Llama-3.1-8B", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "2.27", institute: "meta", date: "2026-02-02" }
             ],
             'a-Phase1': [
+              { rank: 0, model: "AtScale Semantic Layer", systemModel: "Gemini-3.1-Pro", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "53.67", institute: "atscale", date: "2026-11-12", verified: false, semanticLayer: true },
+              { rank: 0, model: "AtScale Semantic Layer", systemModel: "Claude-Sonnet-5", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "48.67", institute: "atscale", date: "2026-11-14", verified: false, semanticLayer: true },
+              { rank: 0, model: "AtScale Semantic Layer", systemModel: "Claude-Opus-4.6", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "47.00", institute: "atscale", date: "2026-11-12", verified: false, semanticLayer: true },
+              { rank: 0, model: "AtScale Semantic Layer", systemModel: "Kimi-2.5", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "42.17", institute: "atscale", date: "2026-11-12", verified: false, semanticLayer: true },
               { rank: 1, model: "Quick-BlendedIntelligence", simulator: "Claude-Haiku-4-5", budget: "18.02", passRate: "33.17", institute: "aws_quickscience", date: "2026-09-15", verified: false },
               { rank: 1, model: "Claude-Opus-4.6", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "33.00", institute: "anthropic", date: "2026-02-17" },
               { rank: 2, model: "MERIT + Claude-Opus-4.6", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "32.83", institute: "snowflake_logo", date: "2026-05-22", verified: false },
@@ -2363,6 +2539,10 @@
               { rank: 11, model: "Llama-3.1-8B", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "2.94", institute: "meta", date: "2026-02-02" }
             ],
             'a-Phase2': [
+              { rank: 0, model: "AtScale Semantic Layer", systemModel: "Claude-Sonnet-5", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "30.17", institute: "atscale", date: "2026-11-14", verified: false, semanticLayer: true },
+              { rank: 0, model: "AtScale Semantic Layer", systemModel: "Gemini-3.1-Pro", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "28.83", institute: "atscale", date: "2026-11-12", verified: false, semanticLayer: true },
+              { rank: 0, model: "AtScale Semantic Layer", systemModel: "Claude-Opus-4.6", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "28.83", institute: "atscale", date: "2026-11-12", verified: false, semanticLayer: true },
+              { rank: 0, model: "AtScale Semantic Layer", systemModel: "Kimi-2.5", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "21.50", institute: "atscale", date: "2026-11-12", verified: false, semanticLayer: true },
               { rank: 1, model: "MERIT + Claude-Opus-4.6", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "20.83", institute: "snowflake_logo", date: "2026-05-22", verified: false },
               { rank: 2, model: "Claude-Opus-4.6", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "17.50", institute: "anthropic", date: "2026-02-17" },
               { rank: 3, model: "Quick-BlendedIntelligence", simulator: "Claude-Haiku-4-5", budget: "18.02", passRate: "16.67", institute: "aws_quickscience", date: "2026-09-15", verified: false },
@@ -2498,6 +2678,7 @@
         };
         let currentStage = 'a-Phase1';
         let showVerifiedOnly = false;  // Verified filter state
+        let showSemanticLayer = false; // Pre-built semantic layer visibility state
 
         document.addEventListener('DOMContentLoaded', function () {
           restoreCategoryFilters();
@@ -2506,6 +2687,7 @@
           setupFilterListeners();
           setupStageListeners();
           setupVerifiedFilter();
+          setupSemanticLayerFilter();
           setupCategoryControls();
           relabelStages();
           updateLeaderboardTitle();
@@ -2514,6 +2696,46 @@
           updateConfiguration();
           updateLeaderboard();
         });
+
+        function syncSemanticUrlParam() {
+          const url = new URL(window.location.href);
+          if (showSemanticLayer) url.searchParams.set('semanticLayer', 'true');
+          else url.searchParams.delete('semanticLayer');
+          window.history.replaceState({}, '', url);
+        }
+
+        function setupSemanticLayerFilter() {
+          const control = document.getElementById('db-setup-control');
+          const hint = document.getElementById('db-setup-hint');
+          if (!control) return;
+          const btns = control.querySelectorAll('.sl-seg-btn');
+          const syncUI = () => {
+            btns.forEach(b => {
+              const isAll = b.dataset.slMode === 'all';
+              b.setAttribute('aria-pressed', String(isAll === showSemanticLayer));
+            });
+            if (hint) {
+              hint.textContent = showSemanticLayer
+                ? 'Showing standard agents together with pre-built target-DB semantic layers.'
+                : 'Showing standard agents over raw databases (no pre-built semantic layer).';
+            }
+          };
+          syncUI();
+          btns.forEach(b => {
+            b.addEventListener('click', () => {
+              showSemanticLayer = b.dataset.slMode === 'all';
+              syncUI();
+              syncSemanticUrlParam();
+              updateLeaderboard();
+            });
+          });
+        }
+
+        function renderSemanticLayerTag(entry) {
+          if (!entry.semanticLayer) return '';
+          const note = entry.semanticLayerNote || 'Some semantic-layer rules were tuned using benchmark tasks (e.g., user queries).';
+          return `<span class="interaction-tag semantic-layer" data-tooltip="${note}">Semantic Layer<span class="semantic-info-icon" aria-hidden="true">i</span></span>`;
+        }
 
         function setupVerifiedFilter() {
           const verifiedCheckbox = document.getElementById('verified-filter');
@@ -2881,14 +3103,17 @@
             ? '<span class="model-affiliation">AWSQuickScience</span>'
             : entry.institute === 'alibabacloud-color'
             ? '<span class="model-affiliation">Alibaba Cloud DMS Team</span>'
-            : entry.institute === 'nvidia'
+            : (entry.institute === 'nvidia' || entry.institute === 'atscale') && entry.systemModel
             ? `<span class="model-affiliation">${entry.systemModel}</span>`
             : '';
           const name = `${entry.model}${getModelBadge(entry.model, entry.verified === true)}`;
-          return `${entry.institute === 'nvidia' ? `<span class="model-name-compact">${name}</span>` : name}${affiliation}`;
+          return `${(entry.institute === 'nvidia' || entry.institute === 'atscale') ? `<span class="model-name-compact">${name}</span>` : name}${affiliation}`;
         }
 
         function renderSubmissionLink(entry) {
+          if (entry.institute === 'atscale') {
+            return '<a class="submission-link" href="https://www.atscale.com/benchmarks/bird-interact-results" target="_blank" rel="noopener noreferrer" title="AtScale BIRD-Interact Results" aria-label="AtScale BIRD-Interact Results">🔗</a>';
+          }
           if (entry.institute === 'nvidia') {
             return '<a class="submission-link" href="https://github.com/NVIDIA/auto-ontology" target="_blank" rel="noopener noreferrer" title="NVIDIA Auto-Ontology GitHub" aria-label="NVIDIA Auto-Ontology GitHub">🔗</a>';
           }
@@ -2899,20 +3124,51 @@
           return '<a class="submission-link" href="https://www.amazon.science/" target="_blank" rel="noopener noreferrer" title="Amazon Science" aria-label="Amazon Science">🔗</a>';
         }
 
+        const INSTITUTE_META = {
+          // External submissions
+          atscale: { label: 'AtScale', url: 'https://www.atscale.com/', title: 'AtScale' },
+          snowflake_logo: { label: 'Snowflake', url: 'https://www.snowflake.com/', title: 'Snowflake' },
+          'alibabacloud-color': { label: 'Alibaba Cloud', url: 'https://www.alibabacloud.com/', title: 'Alibaba Cloud DMS Team' },
+          aws_quickscience: { label: 'AWS', url: 'https://aws.amazon.com/', title: 'AWS QuickScience' },
+          nvidia: { label: 'NVIDIA', url: 'https://www.nvidia.com/', title: 'NVIDIA', imgHeight: 30, hideCaption: true },
+          ds_nlp: { label: 'DS-NLP', textOnly: true },
+          // Base models evaluated by the BIRD team
+          anthropic: { label: 'Anthropic', url: 'https://www.anthropic.com/', title: 'Anthropic (evaluated by BIRD team)' },
+          openai: { label: 'OpenAI', url: 'https://openai.com/', title: 'OpenAI (evaluated by BIRD team)' },
+          openai_reasoning: { label: 'OpenAI', url: 'https://openai.com/', title: 'OpenAI (evaluated by BIRD team)' },
+          google: { label: 'Google', url: 'https://deepmind.google/', title: 'Google DeepMind (evaluated by BIRD team)' },
+          deepseek: { label: 'DeepSeek', url: 'https://www.deepseek.com/', title: 'DeepSeek (evaluated by BIRD team)' },
+          'deepseek-reason': { label: 'DeepSeek', url: 'https://www.deepseek.com/', title: 'DeepSeek (evaluated by BIRD team)' },
+          qwen: { label: 'Qwen', url: 'https://qwen.ai/', title: 'Qwen (evaluated by BIRD team)' },
+          kimi: { label: 'Moonshot AI', url: 'https://www.moonshot.ai/', title: 'Moonshot AI (evaluated by BIRD team)' },
+          minimax: { label: 'MiniMax', url: 'https://www.minimax.io/', title: 'MiniMax (evaluated by BIRD team)' },
+          meta: { label: 'Meta', url: 'https://ai.meta.com/', title: 'Meta AI (evaluated by BIRD team)' },
+          zai: { label: 'Z.ai', url: 'https://z.ai/', title: 'Z.ai (evaluated by BIRD team)' }
+        };
+
         function renderInstitute(entry) {
-          if (entry.institute === 'ds_nlp') return 'DS-NLP';
-          if (entry.institute === 'nvidia') {
-            return '<img src="./img/institute_img/nvidia.png" alt="NVIDIA" title="NVIDIA" style="max-height:30px;vertical-align:middle;" />';
+          const meta = INSTITUTE_META[entry.institute];
+          if (!meta) {
+            return `<img src="./img/institute_img/${entry.institute}.png" alt="${entry.institute}" style="max-height:20px;vertical-align:middle;" />`;
           }
-          if (entry.institute === 'alibabacloud-color') {
-            return '<img src="./img/institute_img/alibabacloud-color.png" alt="Alibaba Cloud DMS Team" title="Alibaba Cloud DMS Team" style="max-height:20px;vertical-align:middle;" />';
+          if (meta.textOnly) {
+            return `<span class="institute-caption">${meta.label}</span>`;
           }
-          return `<img src="./img/institute_img/${entry.institute}.png" alt="${entry.institute}" style="max-height:20px;vertical-align:middle;" />`;
+          const imgHeight = meta.imgHeight || 18;
+          const img = `<img src="./img/institute_img/${entry.institute}.png" alt="${meta.label}" style="max-height:${imgHeight}px;vertical-align:middle;" />`;
+          const caption = meta.hideCaption ? '' : `<span class="institute-caption">${meta.label}</span>`;
+          const title = meta.title || meta.label;
+          if (meta.url) {
+            return `<a class="institute-link" href="${meta.url}" target="_blank" rel="noopener noreferrer" title="${title}">${img}${caption}</a>`;
+          }
+          return `<span class="institute-link" title="${title}">${img}${caption}</span>`;
         }
 
         function getVisibleEntries(entries) {
-          if (!showVerifiedOnly) return entries;
-          return entries.filter(entry => entry.verified !== false);
+          return entries.filter(entry =>
+            (!showVerifiedOnly || entry.verified !== false) &&
+            (!entry.semanticLayer || showSemanticLayer)
+          );
         }
 
         // Rows dated within the last two months get the New Sub badge.
@@ -3037,7 +3293,7 @@
                   if (isNewSubmission(entry)) tr.dataset.newSub = 'true';
                   tr.innerHTML = `
                     <td class="rank-cell">${getRankDisplay(idx + 1)}</td>
-                    <td class="model-cell">${renderModelCell(entry)}${renderInteractionTag(entry)}</td>
+                    <td class="model-cell">${renderModelCell(entry)}<div class="model-tags">${renderInteractionTag(entry)}${renderSemanticLayerTag(entry)}</div></td>
                     <td>
                       ${renderInstitute(entry)}
                     </td>
@@ -3093,7 +3349,7 @@
                 if (isNewSubmission(entry)) tr.dataset.newSub = 'true';
                 tr.innerHTML = `
                   <td class="rank-cell">${getRankDisplay(idx + 1)}</td>
-                  <td class="model-cell">${renderModelCell(entry)}${renderInteractionTag(entry)}</td>
+                  <td class="model-cell">${renderModelCell(entry)}<div class="model-tags">${renderInteractionTag(entry)}${renderSemanticLayerTag(entry)}</div></td>
                   <td>
                     ${renderInstitute(entry)}
                   </td>

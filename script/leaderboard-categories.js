@@ -8,6 +8,9 @@ function restoreCategoryFilters() {
   Object.entries(allowed).forEach(([key, values]) => {
     if (values.includes(params.get(key))) currentFilters[key] = params.get(key);
   });
+  if (params.get('semanticLayer') === 'true') {
+    showSemanticLayer = true;
+  }
   currentStage = currentFilters.performance === 'reward' ? 'Reward*'
     : modeConfigs[currentFilters.interactionMode].defaultSuccessStage;
 }
@@ -60,6 +63,7 @@ function matchingCategoryEntries() {
     && selectedModes().includes(entry.interactionMode)
     && (currentFilters.simulator === 'all' || entry.simulator.toLowerCase() === currentFilters.simulator.toLowerCase())
     && (!showVerifiedOnly || entry.verified === true)
+    && (!entry.semanticLayer || showSemanticLayer)
     && Number.isFinite(categoryScore(entry)))
     .sort((a, b) => categoryScore(b) - categoryScore(a));
 }
@@ -83,7 +87,7 @@ function renderCategoryLeaderboard() {
     const institute = renderInstitute(entry);
     tr.innerHTML = `
       <td class="rank-cell">${getRankDisplay(index + 1)}</td>
-      <td class="model-cell">${renderModelCell(entry)}${renderInteractionTag(entry)}</td>
+      <td class="model-cell">${renderModelCell(entry)}<div class="model-tags">${renderInteractionTag(entry)}${renderSemanticLayerTag(entry)}</div></td>
       <td>${institute}</td><td>${renderSubmissionLink(entry)}</td>
       <td><span class="date-cell">${entry.date}</span></td>
       <td><span class="simulator-cell ${entry.simulator.startsWith('Claude') ? 'simulator-claude' : getSimulatorClass(entry.simulator)}">${entry.simulator}</span></td>
