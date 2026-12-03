@@ -1655,6 +1655,7 @@
                     <option value="Claude-Haiku-4-5">Claude-Haiku-4-5</option>
                     <option value="Claude-Opus-4.8">Claude-Opus-4.8</option>
                     <option value="Claude-Opus-5.5">Claude-Opus-5.5</option>
+                    <option value="qwen4-max">qwen4-max</option>
                     <option value="bird-chat-8B">Bird-chat-8B</option>
                     <option value="Customized-User">Customized-User</option>
                   </select>
@@ -2184,6 +2185,17 @@
         };
 
         const stressLeaderboardData = {
+          'full-qwen4-max-a-interact': {
+            'Reward*': [
+              { rank: 1, model: "QwenPaw-Data", systemModel: "qwen4-max", simulator: "qwen4-max", budget: "17.86", passRate: "42.08", institute: "qwenpaw-data", date: "2026-12-01", verified: false }
+            ],
+            'a-Phase1': [
+              { rank: 1, model: "QwenPaw-Data", systemModel: "qwen4-max", simulator: "qwen4-max", budget: "17.86", passRate: "48.83", institute: "qwenpaw-data", date: "2026-12-01", verified: false }
+            ],
+            'a-Phase2': [
+              { rank: 1, model: "QwenPaw-Data", systemModel: "qwen4-max", simulator: "qwen4-max", budget: "17.86", passRate: "26.33", institute: "qwenpaw-data", date: "2026-12-01", verified: false }
+            ]
+          },
           'full-GPT-5.6-Luna-a-interact': {
             'Reward*': [
               { rank: 1, model: "AIDBS-DataAgent", simulator: "GPT-5.6-Luna", budget: "17.86", passRate: "37.18", institute: "alibabacloud-color", date: "2026-10-27", verified: false }
@@ -3099,15 +3111,16 @@
         }
 
         function renderModelCell(entry) {
+          const showSystemModel = ['nvidia', 'atscale', 'qwenpaw-data'].includes(entry.institute);
           const affiliation = entry.institute === 'aws_quickscience'
             ? '<span class="model-affiliation">AWSQuickScience</span>'
             : entry.institute === 'alibabacloud-color'
             ? '<span class="model-affiliation">Alibaba Cloud DMS Team</span>'
-            : (entry.institute === 'nvidia' || entry.institute === 'atscale') && entry.systemModel
+            : showSystemModel && entry.systemModel
             ? `<span class="model-affiliation">${entry.systemModel}</span>`
             : '';
           const name = `${entry.model}${getModelBadge(entry.model, entry.verified === true)}`;
-          return `${(entry.institute === 'nvidia' || entry.institute === 'atscale') ? `<span class="model-name-compact">${name}</span>` : name}${affiliation}`;
+          return `${showSystemModel ? `<span class="model-name-compact">${name}</span>` : name}${affiliation}`;
         }
 
         function renderSubmissionLink(entry) {
@@ -3120,6 +3133,10 @@
           if (entry.institute === 'alibabacloud-color') {
             return '<a class="submission-link" href="https://aidbs.console.aliyun.com/" target="_blank" rel="noopener noreferrer" title="AIDBS-DataAgent" aria-label="AIDBS-DataAgent project">🔗</a>';
           }
+          if (entry.institute === 'qwenpaw-data') {
+            return '<a class="submission-link" href="https://github.com/agentscope-ai/QwenPaw-Data" target="_blank" rel="noopener noreferrer" title="Open-source QwenPaw-Data. The evaluated run used an internal version." aria-label="QwenPaw-Data open-source repository">🔗</a> ' +
+              '<a class="submission-link" href="https://arxiv.org/abs/2607.11019" target="_blank" rel="noopener noreferrer" title="QwenPaw-Data technical report" aria-label="QwenPaw-Data technical report">📄</a>';
+          }
           if (entry.institute !== 'aws_quickscience') return '';
           return '<a class="submission-link" href="https://www.amazon.science/" target="_blank" rel="noopener noreferrer" title="Amazon Science" aria-label="Amazon Science">🔗</a>';
         }
@@ -3131,6 +3148,7 @@
           'alibabacloud-color': { label: 'Alibaba Cloud', url: 'https://www.alibabacloud.com/', title: 'Alibaba Cloud DMS Team' },
           aws_quickscience: { label: 'AWS', url: 'https://aws.amazon.com/', title: 'AWS QuickScience' },
           nvidia: { label: 'NVIDIA', url: 'https://www.nvidia.com/', title: 'NVIDIA', imgHeight: 30, hideCaption: true },
+          'qwenpaw-data': { label: 'Alibaba QwenPaw-Data Team' },
           ds_nlp: { label: 'DS-NLP', textOnly: true },
           // Base models evaluated by the BIRD team
           anthropic: { label: 'Anthropic', url: 'https://www.anthropic.com/', title: 'Anthropic (evaluated by BIRD team)' },
@@ -3381,7 +3399,7 @@
           const allData = [];
           const simulatorKeys = {
             'lite': ['Gemini-2.0-Flash', 'Gemini-3-Flash-Preview', 'gpt-4o', 'bird-chat-8B', 'Claude-Haiku-4-5'],
-            'full': ['Gemini-2.0-Flash', 'gpt-4o', 'GPT-5.6-Luna', 'bird-chat-8B', 'Claude-Haiku-4-5']
+            'full': ['Gemini-2.0-Flash', 'gpt-4o', 'GPT-5.6-Luna', 'bird-chat-8B', 'Claude-Haiku-4-5', 'qwen4-max']
           };
 
           const keysToCheck = onlySimulatorKeys || simulatorKeys[filters.dataset] || ['Gemini-2.0-Flash', 'gpt-4o', 'bird-chat-8B'];
@@ -3399,6 +3417,7 @@
                 else if (simKey === 'Gemini-2.0-Flash') displaySimulator = 'Gemini-2.0-Flash';
                 else if (simKey === 'Gemini-3-Flash-Preview') displaySimulator = 'Gemini-3-Flash-Preview';
                 else if (simKey === 'Claude-Haiku-4-5') displaySimulator = 'Claude-Haiku-4-5';
+                else if (simKey === 'qwen4-max') displaySimulator = 'qwen4-max';
                 else displaySimulator = 'Bird-chat-8B';
 
                 allData.push({
