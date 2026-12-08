@@ -12,6 +12,52 @@ window.taskCategoryResults = {
   },
   "entries": [
     {
+      "model": "openJiuwen DataSwarm",
+      "systemModel": "gpt-6.2-sol",
+      "dataset": "full",
+      "category": "query",
+      "testMode": "stress",
+      "interactionMode": "a-interact",
+      "simulator": "gpt-6.2-sol",
+      "institute": "openjiuwen",
+      "date": "2026-11-30",
+      "verified": false,
+      "budget": "N/A",
+      "taskCount": 410,
+      "counts": {
+        "p1": 188,
+        "p2": 113
+      },
+      "scores": {
+        "Reward*": 40.36585365853659,
+        "a-Phase1": 45.853658536585364,
+        "a-Phase2": 27.5609756097561
+      }
+    },
+    {
+      "model": "openJiuwen DataSwarm",
+      "systemModel": "gpt-6.2-sol",
+      "dataset": "full",
+      "category": "management",
+      "testMode": "stress",
+      "interactionMode": "a-interact",
+      "simulator": "gpt-6.2-sol",
+      "institute": "openjiuwen",
+      "date": "2026-11-30",
+      "verified": false,
+      "budget": "N/A",
+      "taskCount": 190,
+      "counts": {
+        "p1": 147,
+        "p2": 94
+      },
+      "scores": {
+        "Reward*": 69.0,
+        "a-Phase1": 77.36842105263158,
+        "a-Phase2": 49.473684210526315
+      }
+    },
+    {
       "model": "NVIDIA Auto-Ontology",
       "systemModel": "Claude-Opus-5.5",
       "dataset": "full",

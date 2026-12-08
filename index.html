@@ -1657,6 +1657,7 @@
                     <option value="Claude-Opus-5.5">Claude-Opus-5.5</option>
                     <option value="qwen3.8-max">qwen3.8-max</option>
                     <option value="qwen4-max">qwen4-max</option>
+                    <option value="gpt-6.2-sol">gpt-6.2-sol</option>
                     <option value="bird-chat-8B">Bird-chat-8B</option>
                     <option value="Customized-User">Customized-User</option>
                   </select>
@@ -1774,7 +1775,7 @@
       <script src="./js/clean-blog.min.js"></script>
       
       <!-- Updated Leaderboard Logic Script -->
-      <script src="./script/task-category-results.js?v=20261203"></script>
+      <script src="./script/task-category-results.js?v=20261208"></script>
       <script src="./script/leaderboard-categories.js?v=20261203"></script>
       <script>
         // Complete dataset structure with all combinations
@@ -2186,6 +2187,17 @@
         };
 
         const stressLeaderboardData = {
+          'full-gpt-6.2-sol-a-interact': {
+            'Reward*': [
+              { rank: 1, model: "openJiuwen DataSwarm", systemModel: "gpt-6.2-sol", simulator: "gpt-6.2-sol", budget: "17.86", passRate: "49.43", institute: "openjiuwen", date: "2026-11-30", verified: false }
+            ],
+            'a-Phase1': [
+              { rank: 1, model: "openJiuwen DataSwarm", systemModel: "gpt-6.2-sol", simulator: "gpt-6.2-sol", budget: "17.86", passRate: "55.83", institute: "openjiuwen", date: "2026-11-30", verified: false }
+            ],
+            'a-Phase2': [
+              { rank: 1, model: "openJiuwen DataSwarm", systemModel: "gpt-6.2-sol", simulator: "gpt-6.2-sol", budget: "17.86", passRate: "34.50", institute: "openjiuwen", date: "2026-11-30", verified: false }
+            ]
+          },
           'lite-qwen3.8-max-a-interact': {
             'Reward*': [
               { rank: 1, model: "QwenPaw-Data", systemModel: "qwen3.8-max", simulator: "qwen3.8-max", budget: "19.27", passRate: "36.93", institute: "qwenpaw-data", date: "2026-11-30", verified: false }
@@ -3098,7 +3110,7 @@
 
         function getSimulatorClass(simulator) {
           if (simulator === 'Gemini-2.0-Flash') return 'simulator-gemini';
-          if (simulator === 'GPT-4o' || simulator === 'GPT-5.6-Luna') return 'simulator-gpt';
+          if (simulator === 'GPT-4o' || simulator === 'GPT-5.6-Luna' || simulator === 'gpt-6.2-sol') return 'simulator-gpt';
           if (simulator === 'Bird-chat-8B') return 'simulator-bird';
           if (simulator === 'Claude-Haiku-4-5') return 'simulator-claude';
           if (simulator === 'Customized-User') return 'simulator-diy';
@@ -3123,7 +3135,7 @@
         }
 
         function renderModelCell(entry) {
-          const showSystemModel = ['nvidia', 'atscale', 'qwenpaw-data'].includes(entry.institute);
+          const showSystemModel = ['nvidia', 'atscale', 'qwenpaw-data', 'openjiuwen'].includes(entry.institute);
           const affiliation = entry.institute === 'aws_quickscience'
             ? '<span class="model-affiliation">AWSQuickScience</span>'
             : entry.institute === 'alibabacloud-color'
@@ -3136,6 +3148,9 @@
         }
 
         function renderSubmissionLink(entry) {
+          if (entry.institute === 'openjiuwen') {
+            return '<a class="submission-link" href="https://github.com/openJiuwen-ai/DataSwarm" target="_blank" rel="noopener noreferrer" title="openJiuwen DataSwarm GitHub" aria-label="openJiuwen DataSwarm GitHub">🔗</a>';
+          }
           if (entry.institute === 'atscale') {
             return '<a class="submission-link" href="https://www.atscale.com/benchmarks/bird-interact-results" target="_blank" rel="noopener noreferrer" title="AtScale BIRD-Interact Results" aria-label="AtScale BIRD-Interact Results">🔗</a>';
           }
@@ -3161,6 +3176,7 @@
           aws_quickscience: { label: 'AWS', url: 'https://aws.amazon.com/', title: 'AWS QuickScience' },
           nvidia: { label: 'NVIDIA', url: 'https://www.nvidia.com/', title: 'NVIDIA', imgHeight: 30, hideCaption: true },
           'qwenpaw-data': { label: 'Alibaba QwenPaw-Data Team' },
+          openjiuwen: { label: 'openJiuwen', url: 'https://openjiuwen.com/' },
           ds_nlp: { label: 'DS-NLP', textOnly: true },
           // Base models evaluated by the BIRD team
           anthropic: { label: 'Anthropic', url: 'https://www.anthropic.com/', title: 'Anthropic (evaluated by BIRD team)' },
@@ -3411,7 +3427,7 @@
           const allData = [];
           const simulatorKeys = {
             'lite': ['Gemini-2.0-Flash', 'Gemini-3-Flash-Preview', 'gpt-4o', 'bird-chat-8B', 'Claude-Haiku-4-5', 'qwen3.8-max'],
-            'full': ['Gemini-2.0-Flash', 'gpt-4o', 'GPT-5.6-Luna', 'bird-chat-8B', 'Claude-Haiku-4-5', 'qwen4-max']
+            'full': ['Gemini-2.0-Flash', 'gpt-4o', 'GPT-5.6-Luna', 'bird-chat-8B', 'Claude-Haiku-4-5', 'qwen4-max', 'gpt-6.2-sol']
           };
 
           const keysToCheck = onlySimulatorKeys || simulatorKeys[filters.dataset] || ['Gemini-2.0-Flash', 'gpt-4o', 'bird-chat-8B'];
@@ -3429,7 +3445,7 @@
                 else if (simKey === 'Gemini-2.0-Flash') displaySimulator = 'Gemini-2.0-Flash';
                 else if (simKey === 'Gemini-3-Flash-Preview') displaySimulator = 'Gemini-3-Flash-Preview';
                 else if (simKey === 'Claude-Haiku-4-5') displaySimulator = 'Claude-Haiku-4-5';
-                else if (simKey === 'qwen4-max' || simKey === 'qwen3.8-max') displaySimulator = simKey;
+                else if (simKey === 'qwen4-max' || simKey === 'qwen3.8-max' || simKey === 'gpt-6.2-sol') displaySimulator = simKey;
                 else displaySimulator = 'Bird-chat-8B';
 
                 allData.push({
