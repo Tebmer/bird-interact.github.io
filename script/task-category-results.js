@@ -58,6 +58,98 @@ window.taskCategoryResults = {
       }
     },
     {
+      "model": "QwenPaw-Data",
+      "systemModel": "qwen4-max",
+      "dataset": "full",
+      "category": "query",
+      "testMode": "stress",
+      "interactionMode": "a-interact",
+      "simulator": "qwen4-max",
+      "institute": "qwenpaw-data",
+      "date": "2026-12-01",
+      "verified": false,
+      "budget": "N/A",
+      "taskCount": 410,
+      "counts": {
+        "p1": 159,
+        "p2": 87
+      },
+      "scores": {
+        "Reward*": 33.51219512195122,
+        "a-Phase1": 38.78048780487805,
+        "a-Phase2": 21.21951219512195
+      }
+    },
+    {
+      "model": "QwenPaw-Data",
+      "systemModel": "qwen4-max",
+      "dataset": "full",
+      "category": "management",
+      "testMode": "stress",
+      "interactionMode": "a-interact",
+      "simulator": "qwen4-max",
+      "institute": "qwenpaw-data",
+      "date": "2026-12-01",
+      "verified": false,
+      "budget": "N/A",
+      "taskCount": 190,
+      "counts": {
+        "p1": 134,
+        "p2": 71
+      },
+      "scores": {
+        "Reward*": 60.578947368421055,
+        "a-Phase1": 70.52631578947368,
+        "a-Phase2": 37.36842105263158
+      }
+    },
+    {
+      "model": "QwenPaw-Data",
+      "systemModel": "qwen3.8-max",
+      "dataset": "lite",
+      "category": "query",
+      "testMode": "stress",
+      "interactionMode": "a-interact",
+      "simulator": "qwen3.8-max",
+      "institute": "qwenpaw-data",
+      "date": "2026-11-30",
+      "verified": false,
+      "budget": "N/A",
+      "taskCount": 195,
+      "counts": {
+        "p1": 52,
+        "p2": 30
+      },
+      "scores": {
+        "Reward*": 23.28205128205128,
+        "a-Phase1": 26.666666666666668,
+        "a-Phase2": 15.384615384615385
+      }
+    },
+    {
+      "model": "QwenPaw-Data",
+      "systemModel": "qwen3.8-max",
+      "dataset": "lite",
+      "category": "management",
+      "testMode": "stress",
+      "interactionMode": "a-interact",
+      "simulator": "qwen3.8-max",
+      "institute": "qwenpaw-data",
+      "date": "2026-11-30",
+      "verified": false,
+      "budget": "N/A",
+      "taskCount": 105,
+      "counts": {
+        "p1": 72,
+        "p2": 50
+      },
+      "scores": {
+        "Reward*": 62.285714285714285,
+        "a-Phase1": 68.57142857142857,
+        "a-Phase2": 47.61904761904762
+      }
+    },
+    {
       "model": "NVIDIA Auto-Ontology",
       "systemModel": "Claude-Opus-5.5",
       "dataset": "full",
