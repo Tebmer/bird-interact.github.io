@@ -61,7 +61,7 @@ function matchingCategoryEntries() {
     && entry.category === currentFilters.category
     && (entry.testModes ? entry.testModes.includes(currentFilters.testMode) : entry.testMode === currentFilters.testMode)
     && selectedModes().includes(entry.interactionMode)
-    && (currentFilters.simulator === 'all' || entry.simulator.toLowerCase() === currentFilters.simulator.toLowerCase())
+    && selectedSimulators.has(simulatorId(entry.simulator))
     && (!showVerifiedOnly || entry.verified === true)
     && (!entry.semanticLayer || showSemanticLayer)
     && Number.isFinite(categoryScore(entry)))
