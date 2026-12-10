@@ -654,6 +654,110 @@
         box-shadow: 0 0 0 3px rgba(97, 94, 252, 0.1);
       }
 
+      .simulator-picker {
+        position: relative;
+      }
+
+      .simulator-trigger {
+        width: 11.75rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+
+      .simulator-trigger:hover,
+      .simulator-trigger[aria-expanded="true"] {
+        border-color: #615EFC;
+        background-color: #f6f5fe;
+      }
+
+      .simulator-options {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        z-index: 10;
+        width: 248px;
+        max-width: calc(100vw - 48px);
+        max-height: min(460px, 65vh);
+        overflow: auto;
+        border: 1px solid #ddd7e8;
+        border-radius: 12px;
+        background-color: #fff;
+        box-shadow: 0 10px 30px rgba(52, 49, 76, 0.18);
+        color: #34314c;
+        font: 13px 'Lato', sans-serif;
+      }
+
+      .simulator-presets {
+        position: sticky;
+        top: 0;
+        display: flex;
+        gap: 6px;
+        padding: 9px 10px;
+        border-bottom: 1px solid #ebe7f0;
+        background-color: #f8f7fb;
+      }
+
+      .simulator-preset {
+        padding: 4px 10px;
+        border: 1px solid #ddd7e8;
+        border-radius: 999px;
+        background-color: #fff;
+        color: inherit;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .simulator-preset:hover,
+      .simulator-preset[aria-pressed="true"] {
+        border-color: #bdb7ee;
+        background-color: #eeebff;
+        color: #3d3281;
+      }
+
+      .simulator-group {
+        min-width: 0;
+        margin: 8px 10px;
+      }
+
+      .simulator-group legend {
+        margin: 0;
+        padding: 2px 6px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #5e566b;
+      }
+
+      .simulator-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        padding: 4px 6px;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .simulator-option:hover,
+      .simulator-option:focus-within {
+        background-color: #f4f1ff;
+      }
+
+      .simulator-option input {
+        width: 14px;
+        height: 14px;
+        flex: none;
+        accent-color: #5145a5;
+        cursor: pointer;
+      }
+
+      .simulator-options :focus-visible {
+        outline: 2px solid #5145a5;
+        outline-offset: 2px;
+      }
+
       .leaderboard-stage-container {
         display: flex;
         flex-direction: column;
@@ -1644,23 +1748,25 @@
                   </select>
                 </div>
 
-                <div class="filter-group">
-                  <div class="filter-label">User Simulator</div>
-                  <select id="simulator-filter" class="filter-select">
-                    <option value="all" selected>All</option>
-                    <option value="Gemini-2.0-Flash">Gemini-2.0-Flash</option>
-                    <option value="Gemini-3-Flash-Preview">Gemini-3-Flash-Preview</option>
-                    <option value="GPT-5.6-Luna">GPT-5.6-Luna</option>
-                    <option value="gpt-4o">GPT-4o</option>
-                    <option value="Claude-Haiku-4-5">Claude-Haiku-4-5</option>
-                    <option value="Claude-Opus-4.8">Claude-Opus-4.8</option>
-                    <option value="Claude-Opus-5.5">Claude-Opus-5.5</option>
-                    <option value="qwen3.8-max">qwen3.8-max</option>
-                    <option value="qwen4-max">qwen4-max</option>
-                    <option value="gpt-6.2-sol">gpt-6.2-sol</option>
-                    <option value="bird-chat-8B">Bird-chat-8B</option>
-                    <option value="Customized-User">Customized-User</option>
-                  </select>
+                <div class="filter-group simulator-picker">
+                  <div class="filter-label" id="simulator-label">User Simulator</div>
+                  <button type="button" id="simulator-filter" class="filter-select simulator-trigger"
+                          aria-labelledby="simulator-label simulator-selection"
+                          aria-expanded="false" aria-controls="simulator-options">
+                    <span id="simulator-selection">All</span>
+                  </button>
+                  <div id="simulator-options" class="simulator-options" hidden>
+                    <div class="simulator-presets" role="group" aria-label="Simulator presets">
+                      <button type="button" class="simulator-preset" id="simulators-all" aria-pressed="true">All</button>
+                      <button type="button" class="simulator-preset" id="simulators-official" aria-pressed="false">Official Only</button>
+                    </div>
+                    <fieldset class="simulator-group" id="official-simulator-options">
+                      <legend>Official Simulators</legend>
+                    </fieldset>
+                    <fieldset class="simulator-group" id="other-simulator-options">
+                      <legend>Other / Submitter Simulators</legend>
+                    </fieldset>
+                  </div>
                 </div>
                 
                 <div class="filter-group">
@@ -1775,8 +1881,9 @@
       <script src="./js/clean-blog.min.js"></script>
       
       <!-- Updated Leaderboard Logic Script -->
-      <script src="./script/task-category-results.js?v=20261208-2"></script>
-      <script src="./script/leaderboard-categories.js?v=20261203"></script>
+      <script src="./script/task-category-results.js?v=20261210"></script>
+      <script src="./script/leaderboard-categories.js?v=20261210"></script>
+      <script src="./script/simulator-filter.js?v=20261210"></script>
       <script>
         // Complete dataset structure with all combinations
         const freeLeaderboardData = {
@@ -2539,7 +2646,7 @@
 
           'full-Claude-Haiku-4-5-a-interact': {
             'Reward*': [
-              { rank: 0, model: "AtScale Semantic Layer", systemModel: "Gemini-3.1-Pro", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "46.22", institute: "atscale", date: "2026-11-12", verified: false, semanticLayer: true },
+              { rank: 0, model: "AtScale Semantic Layer", systemModel: "Gemini-3.1-Pro", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "46.22", institute: "atscale", date: "2026-11-12", verified: true, semanticLayer: true },
               { rank: 0, model: "AtScale Semantic Layer", systemModel: "Claude-Sonnet-5", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "43.12", institute: "atscale", date: "2026-11-14", verified: false, semanticLayer: true },
               { rank: 0, model: "AtScale Semantic Layer", systemModel: "Claude-Opus-4.6", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "41.55", institute: "atscale", date: "2026-11-12", verified: false, semanticLayer: true },
               { rank: 0, model: "AtScale Semantic Layer", systemModel: "Kimi-2.5", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "35.97", institute: "atscale", date: "2026-11-12", verified: false, semanticLayer: true },
@@ -2557,7 +2664,7 @@
               { rank: 11, model: "Llama-3.1-8B", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "2.27", institute: "meta", date: "2026-02-02" }
             ],
             'a-Phase1': [
-              { rank: 0, model: "AtScale Semantic Layer", systemModel: "Gemini-3.1-Pro", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "53.67", institute: "atscale", date: "2026-11-12", verified: false, semanticLayer: true },
+              { rank: 0, model: "AtScale Semantic Layer", systemModel: "Gemini-3.1-Pro", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "53.67", institute: "atscale", date: "2026-11-12", verified: true, semanticLayer: true },
               { rank: 0, model: "AtScale Semantic Layer", systemModel: "Claude-Sonnet-5", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "48.67", institute: "atscale", date: "2026-11-14", verified: false, semanticLayer: true },
               { rank: 0, model: "AtScale Semantic Layer", systemModel: "Claude-Opus-4.6", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "47.00", institute: "atscale", date: "2026-11-12", verified: false, semanticLayer: true },
               { rank: 0, model: "AtScale Semantic Layer", systemModel: "Kimi-2.5", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "42.17", institute: "atscale", date: "2026-11-12", verified: false, semanticLayer: true },
@@ -2576,7 +2683,7 @@
             ],
             'a-Phase2': [
               { rank: 0, model: "AtScale Semantic Layer", systemModel: "Claude-Sonnet-5", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "30.17", institute: "atscale", date: "2026-11-14", verified: false, semanticLayer: true },
-              { rank: 0, model: "AtScale Semantic Layer", systemModel: "Gemini-3.1-Pro", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "28.83", institute: "atscale", date: "2026-11-12", verified: false, semanticLayer: true },
+              { rank: 0, model: "AtScale Semantic Layer", systemModel: "Gemini-3.1-Pro", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "28.83", institute: "atscale", date: "2026-11-12", verified: true, semanticLayer: true },
               { rank: 0, model: "AtScale Semantic Layer", systemModel: "Claude-Opus-4.6", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "28.83", institute: "atscale", date: "2026-11-12", verified: false, semanticLayer: true },
               { rank: 0, model: "AtScale Semantic Layer", systemModel: "Kimi-2.5", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "21.50", institute: "atscale", date: "2026-11-12", verified: false, semanticLayer: true },
               { rank: 1, model: "MERIT + Claude-Opus-4.6", simulator: "Claude-Haiku-4-5", budget: "17.86", passRate: "20.83", institute: "snowflake_logo", date: "2026-05-22", verified: false },
@@ -2667,6 +2774,18 @@
           }
         };
 
+        const overallResults = {
+          free: readOverallGroups(freeLeaderboardData),
+          stress: readOverallGroups(stressLeaderboardData)
+        };
+
+        function readOverallGroups(data) {
+          return Object.entries(data).map(([key, stages]) => {
+            const [, dataset, simulator, mode] = key.match(/^([^-]+)-(.+)-([ac]-interact)$/);
+            return {dataset, simulator, mode, stages};
+          });
+        }
+
         // Configuration for different modes
         const modeConfigs = {
           'c-interact': {
@@ -2707,7 +2826,6 @@
         let currentFilters = {
           testMode: 'stress',  // 'free' or 'stress'
           dataset: 'full',
-          simulator: 'all',
           interactionMode: 'all',
           category: 'query',
           performance: 'success-rate'
@@ -2719,6 +2837,7 @@
         document.addEventListener('DOMContentLoaded', function () {
           restoreCategoryFilters();
           initializeFilters();
+          setupSimulatorFilter(overallResults);
           enforcePerformanceForDataset();
           setupFilterListeners();
           setupStageListeners();
@@ -2813,7 +2932,6 @@
         function initializeFilters() {
           document.getElementById('test-mode-filter').value = currentFilters.testMode;
           document.getElementById('dataset-filter').value = currentFilters.dataset;
-          document.getElementById('simulator-filter').value = currentFilters.simulator;
           document.getElementById('mode-filter').value = currentFilters.interactionMode;
           document.getElementById('performance-filter').value = currentFilters.performance;
         }
@@ -2880,13 +2998,6 @@
               currentStage = currentFilters.performance === 'reward' ? 'Reward*' : 'a-Phase1';
             }
             updateModeDisplay();
-            updateConfiguration();
-            updateLeaderboard();
-          });
-
-          // Simulator 切换
-          document.getElementById('simulator-filter').addEventListener('change', function() {
-            currentFilters.simulator = this.value;
             updateConfiguration();
             updateLeaderboard();
           });
@@ -2959,18 +3070,8 @@
                               currentFilters.dataset === 'lite' ? 'Lite Dataset (300 tasks)' : 
                               'Full Dataset (600 tasks)';
           
-          let simulatorText = currentFilters.simulator;
-          if (simulatorText === 'all') {
-            simulatorText = 'All Simulators';
-          } else if (simulatorText === 'gpt-4o') {
-            simulatorText = 'GPT-4o';
-          } else if (simulatorText === 'Gemini-2.0-Flash') {
-            simulatorText = 'Gemini-2.0-Flash';
-          } else if (simulatorText === 'bird-chat-8B') {
-            simulatorText = 'Bird-Chat-8B';
-          } else if (simulatorText === 'Customized-User') {
-            simulatorText = 'Customized-User';
-          }
+          const selection = simulatorFilterLabel();
+          const simulatorText = selection === 'All' ? 'All Simulators' : selection;
           
           const modeText = {all: 'All', 'c-interact': 'c-Interact', 'a-interact': 'a-Interact'}[currentFilters.interactionMode];
           const performanceText = currentFilters.performance === 'reward' ? 'Reward*' : 'Success Rate';
@@ -3252,236 +3353,71 @@
           const tbody = document.getElementById('leaderboard-tbody');
           const metricHeader = document.getElementById('metric-header');
           
-          // 根据 testMode 选择数据源
-          const dataSource = currentFilters.testMode === 'free' ? freeLeaderboardData : stressLeaderboardData;
-          
-          if (currentFilters.performance === 'reward') {
-            metricHeader.textContent = 'Reward*';
-          } else {
-            metricHeader.textContent = 'Success Rate (%)';
-          }
-          
+          metricHeader.textContent = currentFilters.performance === 'reward' ? 'Reward*' : 'Success Rate (%)';
           tbody.innerHTML = '';
           if (currentFilters.category !== 'overall') {
             renderCategoryLeaderboard();
             applyNewSubBadges();
             return;
           }
-          
-          // ✨ mini_interact 特殊处理：
-          // 只有 mini_interact + c-interact + (Claude-Haiku-4-5 或 ALL) 有数据，
-          // 其它 mini_interact 组合一律显示 coming soon
-          if (
-            currentFilters.dataset === 'mini_interact' &&
-            !(
-              currentFilters.interactionMode !== 'a-interact' &&
-              (currentFilters.simulator === 'Claude-Haiku-4-5' ||
-               currentFilters.simulator === 'all')
-            )
-          ) {
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-              <td colspan="8" class="empty-table-message">
-                Data for this combination will be available soon.<br>
-                <small>Dataset: ${currentFilters.dataset} • Simulator: ${currentFilters.simulator} • Mode: ${currentFilters.interactionMode} • Performance: ${currentFilters.performance}</small>
-              </td>
-            `;
-            tbody.appendChild(tr);
+
+          const rows = matchingOverallEntries();
+          if (!rows.length) {
+            const cell = tbody.insertRow().insertCell();
+            cell.colSpan = 8;
+            cell.className = 'empty-table-message';
+            const selection = simulatorFilterLabel();
+            cell.textContent = {
+              'None': 'No simulators selected.',
+              'Customized-User': 'Customized-User data coming soon.'
+            }[selection] || 'Data for this combination will be available soon.';
             return;
-          }     
-
-          // ====== 情况 1：Simulator = ALL ======
-          if (currentFilters.simulator === 'all') {
-            // mini_interact 特殊：目前只有 Claude-Haiku-4-5 一组数据
-            if (currentFilters.dataset === 'mini_interact' &&
-                currentFilters.interactionMode !== 'a-interact') {
-
-              const data = dataSource['mini_interact-Claude-Haiku-4-5-c-interact'];
-              const miniStage = stageForMode('c-interact', currentStage);
-              if (data && data[miniStage]) {
-                getVisibleEntries(data[miniStage]).map(entry => ({...entry, interactionMode: 'c-interact'})).forEach((entry, idx) => {
-                  const simulatorClass = getSimulatorClass(entry.simulator);
-                  const tr = document.createElement('tr');
-                  if (isNewSubmission(entry)) tr.dataset.newSub = 'true';
-                  tr.innerHTML = `
-                    <td class="rank-cell">${getRankDisplay(idx + 1)}</td>
-                    <td class="model-cell">${renderModelCell(entry)}${renderInteractionTag(entry)}</td>
-                    <td>
-                      ${renderInstitute(entry)}
-                    </td>
-                    <td>${renderSubmissionLink(entry)}</td>
-                    <td><span class="date-cell">${entry.date}</span></td>
-                    <td><span class="simulator-cell ${simulatorClass}">${entry.simulator}</span></td>
-                    <td>${entry.budget}</td>
-                    <td>${idx === 0 ? `<strong>${entry.passRate}</strong>` : entry.passRate}</td>
-                  `;
-                  tbody.appendChild(tr);
-                });
-              } else {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                  <td colspan="8" class="empty-table-message">
-                    Data for this combination will be available soon.<br>
-                    <small>Dataset: ${currentFilters.dataset} • Mode: ${currentFilters.interactionMode} • Performance: ${currentFilters.performance}</small>
-                  </td>
-                `;
-                tbody.appendChild(tr);
-              }
-
-            } else {
-              // 原来的 lite / full 聚合逻辑
-              const aggregatedData = aggregateAllSimulators(currentFilters, currentStage, dataSource);
-              
-              if (aggregatedData && aggregatedData.length > 0) {
-                aggregatedData.forEach((entry, idx) => {
-                  const simulatorClass = getSimulatorClass(entry.simulator);
-                  const tr = document.createElement('tr');
-                  if (isNewSubmission(entry)) tr.dataset.newSub = 'true';
-                  tr.innerHTML = `
-                    <td class="rank-cell">${getRankDisplay(idx + 1)}</td>
-                    <td class="model-cell">${renderModelCell(entry)}<div class="model-tags">${renderInteractionTag(entry)}${renderSemanticLayerTag(entry)}</div></td>
-                    <td>
-                      ${renderInstitute(entry)}
-                    </td>
-                    <td>${renderSubmissionLink(entry)}</td>
-                    <td><span class="date-cell">${entry.date}</span></td>
-                    <td><span class="simulator-cell ${simulatorClass}">${entry.simulator}</span></td>
-                    <td>${entry.budget}</td>
-                    <td>${idx === 0 ? `<strong>${entry.passRate}</strong>` : entry.passRate}</td>
-                  `;
-                  tbody.appendChild(tr);
-                });
-              } else {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                  <td colspan="8" class="empty-table-message">
-                    Data for this combination will be available soon.<br>
-                    <small>Dataset: ${currentFilters.dataset} • Mode: ${currentFilters.interactionMode} • Performance: ${currentFilters.performance}</small>
-                  </td>
-                `;
-                tbody.appendChild(tr);
-              }
-            }
-          // ====== 情况 2：Simulator = Customized-User ======
-          } else if (currentFilters.simulator === 'Customized-User') {
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-              <td colspan="8" class="empty-table-message">
-                Customized-User data coming soon.<br>
-                <small>Stay tuned for updates!</small>
-              </td>
-            `;
-            tbody.appendChild(tr);
-
-          // ====== 情况 3：普通的单个 Simulator（包括 Claude-Haiku-4-5） ======
-          } else {
-            let simulatorKey = currentFilters.simulator;
-            if (currentFilters.simulator === 'gpt-4o') {
-              simulatorKey = 'gpt-4o';
-            } else if (currentFilters.simulator === 'Gemini-2.0-Flash') {
-              simulatorKey = 'Gemini-2.0-Flash';
-            } else if (currentFilters.simulator === 'bird-chat-8B') {
-              simulatorKey = 'bird-chat-8B';
-            } else if (currentFilters.simulator === 'Claude-Haiku-4-5') {
-              simulatorKey = 'Claude-Haiku-4-5';
-            }
-
-            const rows = aggregateAllSimulators(currentFilters, currentStage, dataSource, [simulatorKey]);
-
-            if (rows.length) {
-              rows.forEach((entry, idx) => {
-                const simulatorClass = getSimulatorClass(entry.simulator);
-                const tr = document.createElement('tr');
-                if (isNewSubmission(entry)) tr.dataset.newSub = 'true';
-                tr.innerHTML = `
-                  <td class="rank-cell">${getRankDisplay(idx + 1)}</td>
-                  <td class="model-cell">${renderModelCell(entry)}<div class="model-tags">${renderInteractionTag(entry)}${renderSemanticLayerTag(entry)}</div></td>
-                  <td>
-                    ${renderInstitute(entry)}
-                  </td>
-                  <td>${renderSubmissionLink(entry)}</td>
-                  <td><span class="date-cell">${entry.date}</span></td>
-                  <td><span class="simulator-cell ${simulatorClass}">${entry.simulator}</span></td>
-                  <td>${entry.budget}</td>
-                  <td>${idx === 0 ? `<strong>${entry.passRate}</strong>` : entry.passRate}</td>
-                `;
-                tbody.appendChild(tr);
-              });
-            } else {
-              const tr = document.createElement('tr');
-              tr.innerHTML = `
-                <td colspan="8" class="empty-table-message">
-                  Data for this combination will be available soon.<br>
-                  <small>Dataset: ${currentFilters.dataset} • Simulator: ${currentFilters.simulator} • Mode: ${currentFilters.interactionMode} • Performance: ${currentFilters.performance}</small>
-                </td>
-              `;
-              tbody.appendChild(tr);
-            }
           }
-          
-          applyNewSubBadges();
-          updateDescriptions();
-        }
 
-        function aggregateAllSimulators(filters, currentStage, dataSource, onlySimulatorKeys) {
-          const allData = [];
-          const simulatorKeys = {
-            'lite': ['Gemini-2.0-Flash', 'Gemini-3-Flash-Preview', 'gpt-4o', 'bird-chat-8B', 'Claude-Haiku-4-5', 'qwen3.8-max'],
-            'full': ['Gemini-2.0-Flash', 'gpt-4o', 'GPT-5.6-Luna', 'bird-chat-8B', 'Claude-Haiku-4-5', 'qwen4-max', 'gpt-6.2-sol']
-          };
-
-          const keysToCheck = onlySimulatorKeys || simulatorKeys[filters.dataset] || ['Gemini-2.0-Flash', 'gpt-4o', 'bird-chat-8B'];
-
-          keysToCheck.forEach(simKey => selectedModes().forEach(mode => {
-            const dataKey = `${filters.dataset}-${simKey}-${mode}`;
-            const data = dataSource[dataKey];
-            const stage = stageForMode(mode, currentStage);
-
-            if (data && data[stage]) {
-              getVisibleEntries(data[stage]).forEach(entry => {
-                let displaySimulator;
-                if (simKey === 'gpt-4o') displaySimulator = 'GPT-4o';
-                else if (simKey === 'GPT-5.6-Luna') displaySimulator = 'GPT-5.6-Luna';
-                else if (simKey === 'Gemini-2.0-Flash') displaySimulator = 'Gemini-2.0-Flash';
-                else if (simKey === 'Gemini-3-Flash-Preview') displaySimulator = 'Gemini-3-Flash-Preview';
-                else if (simKey === 'Claude-Haiku-4-5') displaySimulator = 'Claude-Haiku-4-5';
-                else if (simKey === 'qwen4-max' || simKey === 'qwen3.8-max' || simKey === 'gpt-6.2-sol') displaySimulator = simKey;
-                else displaySimulator = 'Bird-chat-8B';
-
-                allData.push({
-                  ...entry,
-                  simulator: onlySimulatorKeys ? entry.simulator : displaySimulator,
-                  interactionMode: mode
-                });
-              });
-            }
-          }));
-          
-          allData.sort((a, b) => parseFloat(b.passRate) - parseFloat(a.passRate));
-          
-          allData.forEach((entry, index) => {
-            entry.rank = index + 1;
+          rows.forEach((entry, index) => {
+            const row = tbody.insertRow();
+            if (isNewSubmission(entry)) row.dataset.newSub = 'true';
+            row.innerHTML = `
+              <td class="rank-cell">${getRankDisplay(index + 1)}</td>
+              <td class="model-cell">${renderModelCell(entry)}<div class="model-tags">${renderInteractionTag(entry)}${renderSemanticLayerTag(entry)}</div></td>
+              <td>${renderInstitute(entry)}</td>
+              <td>${renderSubmissionLink(entry)}</td>
+              <td><span class="date-cell">${entry.date}</span></td>
+              <td><span class="simulator-cell ${getSimulatorClass(entry.simulator)}">${entry.simulator}</span></td>
+              <td>${entry.budget}</td>
+              <td>${index === 0 ? `<strong>${entry.passRate}</strong>` : entry.passRate}</td>
+            `;
           });
-          
-          return allData;
+          applyNewSubBadges();
         }
 
-        function updateDescriptions() {
-          // 如果有 simulator-cost 元素，更新它
-          const simulatorCost = document.getElementById('simulator-cost');
-          if (!simulatorCost) return;
-          
-          const costs = {
-            'all': 'Combined results from all simulators',
-            'Gemini-2.0-Flash': 'Gemini-2.0-Flash simulator',
-            'gpt-4o': 'GPT-4o simulator',
-            'GPT-5.6-Luna': 'GPT-5.6-Luna simulator',
-            'bird-chat-8B': 'Bird-chat-8B simulator',
-            'Customized-User': 'Customized-User (data coming soon)'
+        // Preserve the order of tied Overall scores across simulator groups.
+        const overallSimulatorOrder = {
+          lite: ['Gemini-2.0-Flash', 'Gemini-3-Flash-Preview', 'gpt-4o', 'bird-chat-8B', 'Claude-Haiku-4-5', 'qwen3.8-max'],
+          full: ['Gemini-2.0-Flash', 'gpt-4o', 'GPT-5.6-Luna', 'bird-chat-8B', 'Claude-Haiku-4-5', 'qwen4-max', 'gpt-6.2-sol']
+        };
+
+        function matchingOverallEntries() {
+          const {dataset, testMode} = currentFilters;
+          const modes = selectedModes();
+          const order = overallSimulatorOrder[dataset] || [];
+          const simulatorPosition = simulator => {
+            const position = order.indexOf(simulator);
+            return position === -1 ? order.length : position;
           };
-          
-          const cost = costs[currentFilters.simulator];
-          simulatorCost.textContent = cost || 'Simulator information';
+          const groups = overallResults[testMode]
+            .filter(group => group.dataset === dataset && modes.includes(group.mode))
+            .sort((a, b) => simulatorPosition(a.simulator) - simulatorPosition(b.simulator)
+              || modes.indexOf(a.mode) - modes.indexOf(b.mode));
+
+          return groups.flatMap(({simulator, mode, stages}) => {
+            const stage = dataset === 'mini_interact' ? 'Phase1-amb' : stageForMode(mode, currentStage);
+            return getVisibleEntries(stages[stage] || []).flatMap(entry => {
+              const id = simulatorId(entry.simulator || simulator);
+              if (!selectedSimulators.has(id)) return [];
+              return [{...entry, simulator: simulatorOptions.get(id), interactionMode: mode}];
+            });
+          }).sort((a, b) => parseFloat(b.passRate) - parseFloat(a.passRate));
         }
       </script>
     </div><!-- /.container -->
