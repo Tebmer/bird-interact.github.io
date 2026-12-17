@@ -12,6 +12,52 @@ window.taskCategoryResults = {
   },
   "entries": [
     {
+      "model": "Infosys-MARS-BIRD-Interact",
+      "systemModel": "GPT-5.1",
+      "dataset": "lite",
+      "category": "query",
+      "testMode": "stress",
+      "interactionMode": "a-interact",
+      "simulator": "GPT-5.1",
+      "institute": "infosys",
+      "date": "2026-12-04",
+      "verified": false,
+      "budget": "N/A",
+      "taskCount": 195,
+      "counts": {
+        "p1": 66,
+        "p2": 32
+      },
+      "scores": {
+        "Reward*": 28.615384615384617,
+        "a-Phase1": 33.84615384615385,
+        "a-Phase2": 16.41025641025641
+      }
+    },
+    {
+      "model": "Infosys-MARS-BIRD-Interact",
+      "systemModel": "GPT-5.1",
+      "dataset": "lite",
+      "category": "management",
+      "testMode": "stress",
+      "interactionMode": "a-interact",
+      "simulator": "GPT-5.1",
+      "institute": "infosys",
+      "date": "2026-12-04",
+      "verified": false,
+      "budget": "N/A",
+      "taskCount": 105,
+      "counts": {
+        "p1": 64,
+        "p2": 35
+      },
+      "scores": {
+        "Reward*": 52.666666666666664,
+        "a-Phase1": 60.95238095238095,
+        "a-Phase2": 33.333333333333336
+      }
+    },
+    {
       "model": "openJiuwen DataSwarm",
       "systemModel": "gpt-6.2-sol",
       "dataset": "full",

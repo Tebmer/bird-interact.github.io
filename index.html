@@ -1881,7 +1881,7 @@
       <script src="./js/clean-blog.min.js"></script>
       
       <!-- Updated Leaderboard Logic Script -->
-      <script src="./script/task-category-results.js?v=20261210"></script>
+      <script src="./script/task-category-results.js?v=20261210.1"></script>
       <script src="./script/leaderboard-categories.js?v=20261210"></script>
       <script src="./script/simulator-filter.js?v=20261210"></script>
       <script>
@@ -2303,6 +2303,17 @@
             ],
             'a-Phase2': [
               { rank: 1, model: "openJiuwen DataSwarm", systemModel: "gpt-6.2-sol", simulator: "gpt-6.2-sol", budget: "17.86", passRate: "34.50", institute: "openjiuwen", date: "2026-11-30", verified: false }
+            ]
+          },
+          'lite-GPT-5.1-a-interact': {
+            'Reward*': [
+              { rank: 1, model: "Infosys-MARS-BIRD-Interact", systemModel: "GPT-5.1", simulator: "GPT-5.1", budget: "19.27", passRate: "37.03", institute: "infosys", date: "2026-12-04", verified: false }
+            ],
+            'a-Phase1': [
+              { rank: 1, model: "Infosys-MARS-BIRD-Interact", systemModel: "GPT-5.1", simulator: "GPT-5.1", budget: "19.27", passRate: "43.33", institute: "infosys", date: "2026-12-04", verified: false }
+            ],
+            'a-Phase2': [
+              { rank: 1, model: "Infosys-MARS-BIRD-Interact", systemModel: "GPT-5.1", simulator: "GPT-5.1", budget: "19.27", passRate: "22.33", institute: "infosys", date: "2026-12-04", verified: false }
             ]
           },
           'lite-qwen3.8-max-a-interact': {
@@ -3211,7 +3222,7 @@
 
         function getSimulatorClass(simulator) {
           if (simulator === 'Gemini-2.0-Flash') return 'simulator-gemini';
-          if (simulator === 'GPT-4o' || simulator === 'GPT-5.6-Luna' || simulator === 'gpt-6.2-sol') return 'simulator-gpt';
+          if (simulator === 'GPT-4o' || simulator === 'GPT-5.1' || simulator === 'GPT-5.6-Luna' || simulator === 'gpt-6.2-sol') return 'simulator-gpt';
           if (simulator === 'Bird-chat-8B') return 'simulator-bird';
           if (simulator === 'Claude-Haiku-4-5') return 'simulator-claude';
           if (simulator === 'Customized-User') return 'simulator-diy';
@@ -3236,7 +3247,7 @@
         }
 
         function renderModelCell(entry) {
-          const showSystemModel = ['nvidia', 'atscale', 'qwenpaw-data', 'openjiuwen'].includes(entry.institute);
+          const showSystemModel = ['nvidia', 'atscale', 'qwenpaw-data', 'openjiuwen', 'infosys'].includes(entry.institute);
           const affiliation = entry.institute === 'aws_quickscience'
             ? '<span class="model-affiliation">AWSQuickScience</span>'
             : entry.institute === 'alibabacloud-color'
@@ -3249,6 +3260,9 @@
         }
 
         function renderSubmissionLink(entry) {
+          if (entry.institute === 'infosys') {
+            return '<a class="submission-link" href="https://github.com/mars-fabric/MARS" target="_blank" rel="noopener noreferrer" title="Infosys MARS GitHub" aria-label="Infosys MARS GitHub">🔗</a>';
+          }
           if (entry.institute === 'openjiuwen') {
             return '<a class="submission-link" href="https://github.com/openJiuwen-ai/DataSwarm" target="_blank" rel="noopener noreferrer" title="openJiuwen DataSwarm GitHub" aria-label="openJiuwen DataSwarm GitHub">🔗</a>';
           }
@@ -3278,6 +3292,7 @@
           nvidia: { label: 'NVIDIA', url: 'https://www.nvidia.com/', title: 'NVIDIA', imgHeight: 30, hideCaption: true },
           'qwenpaw-data': { label: 'Alibaba QwenPaw-Data Team' },
           openjiuwen: { label: 'openJiuwen', url: 'https://openjiuwen.com/' },
+          infosys: { label: 'Infosys', url: 'https://www.infosys.com/', imgHeight: 20, hideCaption: true },
           ds_nlp: { label: 'DS-NLP', textOnly: true },
           // Base models evaluated by the BIRD team
           anthropic: { label: 'Anthropic', url: 'https://www.anthropic.com/', title: 'Anthropic (evaluated by BIRD team)' },
