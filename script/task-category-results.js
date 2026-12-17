@@ -12,6 +12,52 @@ window.taskCategoryResults = {
   },
   "entries": [
     {
+      "model": "sangfor-ontograph",
+      "systemModel": "deepseek-v4.1-flash",
+      "dataset": "full",
+      "category": "query",
+      "testMode": "stress",
+      "interactionMode": "a-interact",
+      "simulator": "gpt-6-sol",
+      "institute": "sangfor",
+      "date": "2026-12-08",
+      "verified": false,
+      "budget": "N/A",
+      "taskCount": 410,
+      "counts": {
+        "p1": 176,
+        "p2": 102
+      },
+      "scores": {
+        "Reward*": 37.51219512195122,
+        "a-Phase1": 42.926829268292686,
+        "a-Phase2": 24.878048780487806
+      }
+    },
+    {
+      "model": "sangfor-ontograph",
+      "systemModel": "deepseek-v4.1-flash",
+      "dataset": "full",
+      "category": "management",
+      "testMode": "stress",
+      "interactionMode": "a-interact",
+      "simulator": "gpt-6-sol",
+      "institute": "sangfor",
+      "date": "2026-12-08",
+      "verified": false,
+      "budget": "N/A",
+      "taskCount": 190,
+      "counts": {
+        "p1": 130,
+        "p2": 73
+      },
+      "scores": {
+        "Reward*": 59.42105263157895,
+        "a-Phase1": 68.42105263157895,
+        "a-Phase2": 38.421052631578945
+      }
+    },
+    {
       "model": "Infosys-MARS-BIRD-Interact",
       "systemModel": "GPT-5.1",
       "dataset": "lite",
