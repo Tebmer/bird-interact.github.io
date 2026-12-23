@@ -91,7 +91,9 @@ function renderCategoryLeaderboard() {
       <td>${institute}</td><td>${renderSubmissionLink(entry)}</td>
       <td><span class="date-cell">${entry.date}</span></td>
       <td><span class="simulator-cell ${entry.simulator.startsWith('Claude') ? 'simulator-claude' : getSimulatorClass(entry.simulator)}">${entry.simulator}</span></td>
-      <td title="Efficiency is not available for this task category.">N/A</td>
+      ${entry.budget && entry.budget !== 'N/A'
+        ? `<td>${entry.budget}</td>`
+        : '<td title="Efficiency is not available for this task category.">N/A</td>'}
       <td><strong>${categoryScore(entry).toFixed(2)}</strong></td>`;
     tbody.appendChild(tr);
   });

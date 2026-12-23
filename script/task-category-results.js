@@ -12,6 +12,52 @@ window.taskCategoryResults = {
   },
   "entries": [
     {
+      "model": "Quick-BlendedIntelligence-2.0",
+      "systemModel": "Claude-Opus-5.5",
+      "dataset": "full",
+      "category": "query",
+      "testMode": "stress",
+      "interactionMode": "a-interact",
+      "simulator": "Claude-Opus-5.5",
+      "institute": "aws_quickscience",
+      "date": "2026-12-16",
+      "verified": false,
+      "budget": "17.85",
+      "taskCount": 410,
+      "counts": {
+        "p1": 211,
+        "p2": 90
+      },
+      "scores": {
+        "Reward*": 42.609756097560975,
+        "a-Phase1": 51.46341463414634,
+        "a-Phase2": 21.951219512195124
+      }
+    },
+    {
+      "model": "Quick-BlendedIntelligence-2.0",
+      "systemModel": "Claude-Opus-5.5",
+      "dataset": "full",
+      "category": "management",
+      "testMode": "stress",
+      "interactionMode": "a-interact",
+      "simulator": "Claude-Opus-5.5",
+      "institute": "aws_quickscience",
+      "date": "2026-12-16",
+      "verified": false,
+      "budget": "17.88",
+      "taskCount": 190,
+      "counts": {
+        "p1": 118,
+        "p2": 74
+      },
+      "scores": {
+        "Reward*": 55.1578947368421,
+        "a-Phase1": 62.10526315789474,
+        "a-Phase2": 38.94736842105263
+      }
+    },
+    {
       "model": "sangfor-ontograph",
       "systemModel": "deepseek-v4.1-flash",
       "dataset": "full",

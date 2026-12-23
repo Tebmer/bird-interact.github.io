@@ -1881,8 +1881,8 @@
       <script src="./js/clean-blog.min.js"></script>
       
       <!-- Updated Leaderboard Logic Script -->
-      <script src="./script/task-category-results.js?v=20261213"></script>
-      <script src="./script/leaderboard-categories.js?v=20261210"></script>
+      <script src="./script/task-category-results.js?v=20261221"></script>
+      <script src="./script/leaderboard-categories.js?v=20261221"></script>
       <script src="./script/simulator-filter.js?v=20261210"></script>
       <script>
         // Complete dataset structure with all combinations
@@ -2294,6 +2294,17 @@
         };
 
         const stressLeaderboardData = {
+          'full-Claude-Opus-5.5-a-interact': {
+            'Reward*': [
+              { rank: 1, model: "Quick-BlendedIntelligence-2.0", systemModel: "Claude-Opus-5.5", simulator: "Claude-Opus-5.5", budget: "17.86", passRate: "46.58", institute: "aws_quickscience", date: "2026-12-16", verified: false }
+            ],
+            'a-Phase1': [
+              { rank: 1, model: "Quick-BlendedIntelligence-2.0", systemModel: "Claude-Opus-5.5", simulator: "Claude-Opus-5.5", budget: "17.86", passRate: "54.83", institute: "aws_quickscience", date: "2026-12-16", verified: false }
+            ],
+            'a-Phase2': [
+              { rank: 1, model: "Quick-BlendedIntelligence-2.0", systemModel: "Claude-Opus-5.5", simulator: "Claude-Opus-5.5", budget: "17.86", passRate: "27.33", institute: "aws_quickscience", date: "2026-12-16", verified: false }
+            ]
+          },
           'full-gpt-6-sol-a-interact': {
             'Reward*': [
               { rank: 1, model: "sangfor-ontograph", systemModel: "deepseek-v4.1-flash", simulator: "gpt-6-sol", budget: "17.86", passRate: "44.45", institute: "sangfor", date: "2026-12-08", verified: false }
@@ -3235,7 +3246,7 @@
           if (simulator === 'Gemini-2.0-Flash') return 'simulator-gemini';
           if (['GPT-4o', 'GPT-5.1', 'GPT-5.6-Luna', 'gpt-6-sol', 'gpt-6.2-sol'].includes(simulator)) return 'simulator-gpt';
           if (simulator === 'Bird-chat-8B') return 'simulator-bird';
-          if (simulator === 'Claude-Haiku-4-5') return 'simulator-claude';
+          if (['Claude-Haiku-4-5', 'Claude-Opus-5.5'].includes(simulator)) return 'simulator-claude';
           if (simulator === 'Customized-User') return 'simulator-diy';
           return 'simulator-gemini';
         }
@@ -3258,8 +3269,9 @@
         }
 
         function renderModelCell(entry) {
-          const showSystemModel = ['nvidia', 'atscale', 'qwenpaw-data', 'openjiuwen', 'infosys', 'sangfor'].includes(entry.institute);
-          const affiliation = entry.institute === 'aws_quickscience'
+          const showSystemModel = ['nvidia', 'atscale', 'qwenpaw-data', 'openjiuwen', 'infosys', 'sangfor'].includes(entry.institute)
+            || (entry.institute === 'aws_quickscience' && entry.systemModel);
+          const affiliation = entry.institute === 'aws_quickscience' && !entry.systemModel
             ? '<span class="model-affiliation">AWSQuickScience</span>'
             : entry.institute === 'alibabacloud-color'
             ? '<span class="model-affiliation">Alibaba Cloud DMS Team</span>'
